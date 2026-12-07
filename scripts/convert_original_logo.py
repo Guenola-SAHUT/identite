@@ -40,7 +40,10 @@ def number(value: float) -> str:
 def main() -> None:
     folder = assets_folder() / "Logo"
     OUTPUT.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as scratch:
+    # Scratch files go to the cache folder of the project, never to /tmp (RAM-backed).
+    cache = Path.home() / ".cache" / "guenola-sahut-scratch"
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as scratch:
         for name, (source, (x, y, width, height)) in FILES.items():
             converted = Path(scratch) / f"{name}.svg"
             subprocess.run(["pdftocairo", "-svg", str(folder / source), str(converted)], check=True)

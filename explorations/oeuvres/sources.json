@@ -1,0 +1,106 @@
+{
+  "cabourg": {
+    "source": "Huile/Cabourg/cabourg+signature150x80.jpg",
+    "titre": "La plage de Cabourg, huile, 150 x 80 cm",
+    "taille": [
+      1800,
+      961
+    ]
+  },
+  "terrasse-au-soleil": {
+    "source": "Huile/Paris Automne/Optimisés/Huile - Terrasse Au Soleil.jpg",
+    "titre": "Terrasse au soleil, huile",
+    "taille": [
+      798,
+      1200
+    ]
+  },
+  "palais-royal": {
+    "source": "Huile/Paris Automne/Optimisés/Huile - Palais Royal.jpg",
+    "titre": "Palais Royal, huile",
+    "taille": [
+      1200,
+      1032
+    ]
+  },
+  "chalutier-au-port": {
+    "source": "Huile/Chalutiers/Originaux/Huile - Chalutier au port.jpg",
+    "titre": "Chalutier au port, huile",
+    "taille": [
+      1800,
+      639
+    ]
+  },
+  "ile-d-yeu": {
+    "source": "Huile/Île D'Yeu/Originaux/Huile - Île d'Yeu.JPG",
+    "titre": "Île d'Yeu, huile",
+    "taille": [
+      1800,
+      1012
+    ]
+  },
+  "peintres-en-plein-air": {
+    "source": "Huile/Campagne/Optimisés/Huile - Peintres en plein air.jpg",
+    "titre": "Peintres en plein air, huile",
+    "taille": [
+      1280,
+      707
+    ]
+  },
+  "peintre-en-plein-air": {
+    "source": "Huile/Campagne/Optimisés/Huile - Peintre en plein air.jpg",
+    "titre": "Peintre en plein air, huile",
+    "taille": [
+      1280,
+      800
+    ]
+  },
+  "maroc-rouge": {
+    "source": "Huile/Bazar/Huile - Maroc Rouge-w1280-h1280.jpg",
+    "titre": "Maroc rouge, huile",
+    "taille": [
+      1280,
+      684
+    ]
+  },
+  "peintre-dans-l-atelier": {
+    "source": "Huile/Atelier/Optimisés/Huile - Peintre Dans L'Atelier.jpg",
+    "titre": "Peintre dans l'atelier, huile",
+    "taille": [
+      1177,
+      1200
+    ]
+  },
+  "sanguine-chloe": {
+    "source": "Sanguine/Sanguine - Chloé-w1280-h1280.jpg",
+    "titre": "Chloé, sanguine",
+    "taille": [
+      1000,
+      1000
+    ]
+  },
+  "sanguine-scan": {
+    "source": "Sanguine/img716.tif",
+    "titre": "Portrait d'enfant, sanguine (scan)",
+    "taille": [
+      747,
+      1000
+    ]
+  },
+  "maison-normande": {
+    "source": "Aquarelle/Portraits De Maison/Aquarelle - Maison Normande-w1280-h1280.jpg",
+    "titre": "Maison normande, aquarelle",
+    "taille": [
+      1280,
+      897
+    ]
+  },
+  "lieux-de-vie": {
+    "source": "Aquarelle/Portraits De Vie/Aquarelle - Lieux De Vie-w1280-h1280.jpg",
+    "titre": "Lieux de vie, aquarelle",
+    "taille": [
+      1280,
+      949
+    ]
+  }
+}

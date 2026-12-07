@@ -1,0 +1,763 @@
+{
+  "huile-bateaux": {
+    "titre": "Huile : bateaux et chalutiers",
+    "oeuvres": [
+      "Huile/Chalutiers/Optimisés/Huile - Chalutier au port.jpg",
+      "Huile/Chalutiers/Optimisés/Huile - Coque orange.jpg",
+      "Huile/Chalutiers/Optimisés/Huile - Coque turquoise.jpg",
+      "Huile/Chalutiers/Optimisés/Huile - Les bouées.jpg",
+      "Huile/Chalutiers/Optimisés/Huile - Reflet de chalutier.jpg",
+      "Huile/Voiliers/Optimisés/Huile - Mer agitée.jpg",
+      "Huile/Voiliers/Optimisés/Huile - Regate.jpg",
+      "Huile/Île D'Yeu/Optimisés/Huile - Île d'Yeu.jpg"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#c4c7c6",
+        "part": 0.2605,
+        "L": 80.1,
+        "C": 1.3,
+        "h": 176.3
+      },
+      {
+        "couleur": "#828082",
+        "part": 0.157,
+        "L": 53.7,
+        "C": 1.4,
+        "h": 326.7
+      },
+      {
+        "couleur": "#3d373d",
+        "part": 0.1274,
+        "L": 24.0,
+        "C": 4.4,
+        "h": 326.9
+      },
+      {
+        "couleur": "#3974a6",
+        "part": 0.1121,
+        "L": 47.1,
+        "C": 32.5,
+        "h": 264.7
+      },
+      {
+        "couleur": "#e65825",
+        "part": 0.111,
+        "L": 56.0,
+        "C": 76.3,
+        "h": 46.2
+      },
+      {
+        "couleur": "#be955f",
+        "part": 0.0933,
+        "L": 64.3,
+        "C": 35.4,
+        "h": 75.6
+      },
+      {
+        "couleur": "#47ada2",
+        "part": 0.0809,
+        "L": 64.9,
+        "C": 32.3,
+        "h": 185.6
+      },
+      {
+        "couleur": "#a8473e",
+        "part": 0.0578,
+        "L": 43.0,
+        "C": 47.0,
+        "h": 32.6
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#c19e6d",
+        "part": 0.1802,
+        "L": 67.1,
+        "C": 31.2,
+        "h": 77.7
+      },
+      {
+        "couleur": "#dc4525",
+        "part": 0.1719,
+        "L": 51.3,
+        "C": 76.6,
+        "h": 41.3
+      },
+      {
+        "couleur": "#4992b6",
+        "part": 0.1593,
+        "L": 57.4,
+        "C": 28.2,
+        "h": 244.7
+      },
+      {
+        "couleur": "#4bae9e",
+        "part": 0.1335,
+        "L": 65.2,
+        "C": 33.2,
+        "h": 180.3
+      },
+      {
+        "couleur": "#874b40",
+        "part": 0.1272,
+        "L": 38.9,
+        "C": 30.1,
+        "h": 36.2
+      },
+      {
+        "couleur": "#394e6d",
+        "part": 0.0988,
+        "L": 32.8,
+        "C": 20.6,
+        "h": 273.3
+      },
+      {
+        "couleur": "#e77c37",
+        "part": 0.0874,
+        "L": 63.0,
+        "C": 65.2,
+        "h": 55.7
+      },
+      {
+        "couleur": "#1956ae",
+        "part": 0.0417,
+        "L": 37.6,
+        "C": 54.6,
+        "h": 286.1
+      }
+    ]
+  },
+  "huile-paris": {
+    "titre": "Huile : Paris et ses bistrots",
+    "oeuvres": [
+      "Huile/Paris Automne/Optimisés/Huile - Entre Deux Services.jpg",
+      "Huile/Paris Automne/Optimisés/Huile - Palais Royal.jpg",
+      "Huile/Paris Automne/Optimisés/Huile - Terrasse Au Soleil.jpg",
+      "Huile/Paris Automne/Optimisés/Huile - Pause De 15 Heures.jpg",
+      "Huile/Paris/Optimaux/Vente d'Atelier - La Brasserie Du 7ème-w1280-h1280.jpg",
+      "Huile/Paris/Optimaux/Vente d'Atelier - Place Des Vosges-w1280-h1280.jpg"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#d0cdc6",
+        "part": 0.2723,
+        "L": 82.5,
+        "C": 3.8,
+        "h": 94.5
+      },
+      {
+        "couleur": "#27252c",
+        "part": 0.1372,
+        "L": 15.3,
+        "C": 4.6,
+        "h": 302.7
+      },
+      {
+        "couleur": "#5f4942",
+        "part": 0.1311,
+        "L": 33.2,
+        "C": 11.1,
+        "h": 46.5
+      },
+      {
+        "couleur": "#8b6f5c",
+        "part": 0.1224,
+        "L": 49.0,
+        "C": 16.7,
+        "h": 61.2
+      },
+      {
+        "couleur": "#c5a882",
+        "part": 0.1063,
+        "L": 70.6,
+        "C": 24.2,
+        "h": 78.3
+      },
+      {
+        "couleur": "#9f9a95",
+        "part": 0.1032,
+        "L": 64.0,
+        "C": 3.6,
+        "h": 76.5
+      },
+      {
+        "couleur": "#555e75",
+        "part": 0.0717,
+        "L": 40.0,
+        "C": 14.1,
+        "h": 277.6
+      },
+      {
+        "couleur": "#a76146",
+        "part": 0.0558,
+        "L": 48.6,
+        "C": 37.6,
+        "h": 47.0
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#9d7961",
+        "part": 0.2442,
+        "L": 53.8,
+        "C": 21.3,
+        "h": 60.1
+      },
+      {
+        "couleur": "#734d3e",
+        "part": 0.2288,
+        "L": 36.6,
+        "C": 21.1,
+        "h": 47.4
+      },
+      {
+        "couleur": "#c9b492",
+        "part": 0.1981,
+        "L": 74.2,
+        "C": 20.0,
+        "h": 83.4
+      },
+      {
+        "couleur": "#c59c68",
+        "part": 0.1053,
+        "L": 67.0,
+        "C": 34.3,
+        "h": 75.5
+      },
+      {
+        "couleur": "#ad5b41",
+        "part": 0.0896,
+        "L": 47.9,
+        "C": 43.1,
+        "h": 44.3
+      },
+      {
+        "couleur": "#263352",
+        "part": 0.0673,
+        "L": 21.5,
+        "C": 20.9,
+        "h": 283.0
+      },
+      {
+        "couleur": "#577099",
+        "part": 0.0558,
+        "L": 46.8,
+        "C": 25.0,
+        "h": 274.9
+      },
+      {
+        "couleur": "#4d7762",
+        "part": 0.0108,
+        "L": 46.5,
+        "C": 21.0,
+        "h": 160.5
+      }
+    ]
+  },
+  "huile-orient": {
+    "titre": "Huile : Maroc et Égypte",
+    "oeuvres": [
+      "Huile/Bazar/Huile - Maroc Rouge-w1280-h1280.jpg",
+      "Huile/Bazar/Huile - Village en Egypte-w1280-h1280.jpg",
+      "Huile/Bazar/Hule - Les bédouins-w1280-h1280.jpg",
+      "Huile/Voyage En Egypte/Optimales/Huile - Voyage En Egypte - Partie Droite.jpg"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#c5b29b",
+        "part": 0.1785,
+        "L": 73.6,
+        "C": 14.4,
+        "h": 77.3
+      },
+      {
+        "couleur": "#877c6b",
+        "part": 0.1684,
+        "L": 52.7,
+        "C": 11.2,
+        "h": 84.1
+      },
+      {
+        "couleur": "#d6d7d4",
+        "part": 0.1652,
+        "L": 86.0,
+        "C": 1.6,
+        "h": 121.4
+      },
+      {
+        "couleur": "#daa67c",
+        "part": 0.1171,
+        "L": 72.1,
+        "C": 32.2,
+        "h": 64.6
+      },
+      {
+        "couleur": "#4c4b4b",
+        "part": 0.1106,
+        "L": 32.0,
+        "C": 0.2,
+        "h": 348.7
+      },
+      {
+        "couleur": "#9b6455",
+        "part": 0.0971,
+        "L": 47.9,
+        "C": 27.3,
+        "h": 40.5
+      },
+      {
+        "couleur": "#8f9aa6",
+        "part": 0.086,
+        "L": 63.0,
+        "C": 7.5,
+        "h": 260.6
+      },
+      {
+        "couleur": "#dd6c5d",
+        "part": 0.077,
+        "L": 58.8,
+        "C": 51.6,
+        "h": 34.0
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#b88f79",
+        "part": 0.196,
+        "L": 62.6,
+        "C": 21.4,
+        "h": 54.3
+      },
+      {
+        "couleur": "#dcc29c",
+        "part": 0.1615,
+        "L": 79.8,
+        "C": 23.2,
+        "h": 81.7
+      },
+      {
+        "couleur": "#e1a378",
+        "part": 0.1481,
+        "L": 72.1,
+        "C": 36.0,
+        "h": 60.5
+      },
+      {
+        "couleur": "#e56e60",
+        "part": 0.1293,
+        "L": 60.4,
+        "C": 54.0,
+        "h": 33.2
+      },
+      {
+        "couleur": "#928562",
+        "part": 0.1184,
+        "L": 55.8,
+        "C": 20.4,
+        "h": 91.9
+      },
+      {
+        "couleur": "#af6352",
+        "part": 0.1135,
+        "L": 50.3,
+        "C": 36.9,
+        "h": 38.2
+      },
+      {
+        "couleur": "#7b4f45",
+        "part": 0.0987,
+        "L": 38.3,
+        "C": 21.8,
+        "h": 38.7
+      },
+      {
+        "couleur": "#6682a0",
+        "part": 0.0345,
+        "L": 53.4,
+        "C": 19.5,
+        "h": 263.7
+      }
+    ]
+  },
+  "aquarelle": {
+    "titre": "Aquarelle : maisons, vies, villes",
+    "oeuvres": [
+      "Aquarelle/Portraits De Maison/Aquarelle - Maison Normande-w1280-h1280.jpg",
+      "Aquarelle/Portraits De Maison/Aquarelle - Île d'Yeu-w1280-h1280.jpg",
+      "Aquarelle/Portraits De Maison/Aquarelle - Villeblain-w1280-h1280.jpg",
+      "Aquarelle/Portraits De Vie/Aquarelle - Chez Aurélie-w1280-h1280.jpg",
+      "Aquarelle/Portraits De Vie/Aquarelle - Lieux De Vie-w1280-h1280.jpg",
+      "Aquarelle/Villes & Paysages/Aquarelle - Bateau Sur La Saône-w1280-h1280.jpg",
+      "Aquarelle/Villes & Paysages/Aquarelle - Les Falaises D'Yport-w1280-h1280.jpg",
+      "Aquarelle/Villes & Paysages/Aquarelle - Place Du Lieutenant Aubert-w1280-h1280.jpg"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#c1c7c6",
+        "part": 0.3289,
+        "L": 79.8,
+        "C": 2.5,
+        "h": 181.2
+      },
+      {
+        "couleur": "#ebefeb",
+        "part": 0.1519,
+        "L": 94.1,
+        "C": 2.6,
+        "h": 147.1
+      },
+      {
+        "couleur": "#95978f",
+        "part": 0.149,
+        "L": 62.1,
+        "C": 4.4,
+        "h": 116.3
+      },
+      {
+        "couleur": "#565956",
+        "part": 0.107,
+        "L": 37.5,
+        "C": 2.4,
+        "h": 147.4
+      },
+      {
+        "couleur": "#7b7e58",
+        "part": 0.0919,
+        "L": 51.6,
+        "C": 21.4,
+        "h": 110.4
+      },
+      {
+        "couleur": "#b5af7f",
+        "part": 0.0817,
+        "L": 70.9,
+        "C": 26.0,
+        "h": 102.5
+      },
+      {
+        "couleur": "#78a8bd",
+        "part": 0.0644,
+        "L": 66.3,
+        "C": 19.3,
+        "h": 236.6
+      },
+      {
+        "couleur": "#a7735f",
+        "part": 0.0252,
+        "L": 53.3,
+        "C": 26.4,
+        "h": 47.0
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#70744d",
+        "part": 0.197,
+        "L": 47.5,
+        "C": 22.2,
+        "h": 110.7
+      },
+      {
+        "couleur": "#939975",
+        "part": 0.1737,
+        "L": 62.0,
+        "C": 20.2,
+        "h": 115.0
+      },
+      {
+        "couleur": "#79afc4",
+        "part": 0.1733,
+        "L": 68.5,
+        "C": 20.5,
+        "h": 232.2
+      },
+      {
+        "couleur": "#c5c297",
+        "part": 0.1392,
+        "L": 77.6,
+        "C": 22.6,
+        "h": 104.3
+      },
+      {
+        "couleur": "#a49e5f",
+        "part": 0.1302,
+        "L": 64.2,
+        "C": 34.3,
+        "h": 102.0
+      },
+      {
+        "couleur": "#b69072",
+        "part": 0.0821,
+        "L": 62.6,
+        "C": 23.9,
+        "h": 64.3
+      },
+      {
+        "couleur": "#965d4f",
+        "part": 0.0552,
+        "L": 45.4,
+        "C": 28.2,
+        "h": 38.9
+      },
+      {
+        "couleur": "#4a7596",
+        "part": 0.0493,
+        "L": 47.6,
+        "C": 23.1,
+        "h": 256.7
+      }
+    ]
+  },
+  "sanguine": {
+    "titre": "Sanguine : portraits",
+    "oeuvres": [
+      "Sanguine/Sanguine - Clément-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Tom-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Chloé-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Marie-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Courtier-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Quentin-w1280-h1280.jpg",
+      "Sanguine/Sanguine - Edouard-w1280-h1280.jpg"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#f8faf8",
+        "part": 0.2786,
+        "L": 98.0,
+        "C": 1.0,
+        "h": 139.1
+      },
+      {
+        "couleur": "#f2d2cf",
+        "part": 0.1541,
+        "L": 86.7,
+        "C": 12.0,
+        "h": 26.2
+      },
+      {
+        "couleur": "#f4e4e2",
+        "part": 0.1466,
+        "L": 91.8,
+        "C": 5.7,
+        "h": 31.5
+      },
+      {
+        "couleur": "#dfe4e9",
+        "part": 0.124,
+        "L": 90.4,
+        "C": 3.1,
+        "h": 256.4
+      },
+      {
+        "couleur": "#edbfb9",
+        "part": 0.1235,
+        "L": 81.1,
+        "C": 18.3,
+        "h": 30.3
+      },
+      {
+        "couleur": "#e7a9a3",
+        "part": 0.079,
+        "L": 74.8,
+        "C": 25.0,
+        "h": 29.3
+      },
+      {
+        "couleur": "#cec6c7",
+        "part": 0.0551,
+        "L": 80.4,
+        "C": 3.2,
+        "h": 8.3
+      },
+      {
+        "couleur": "#dc8d84",
+        "part": 0.0391,
+        "L": 66.4,
+        "C": 33.6,
+        "h": 30.3
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#f3c8c5",
+        "part": 0.2163,
+        "L": 84.1,
+        "C": 16.6,
+        "h": 26.4
+      },
+      {
+        "couleur": "#eebfb3",
+        "part": 0.1801,
+        "L": 81.1,
+        "C": 19.8,
+        "h": 39.0
+      },
+      {
+        "couleur": "#edada5",
+        "part": 0.1615,
+        "L": 76.5,
+        "C": 25.9,
+        "h": 31.4
+      },
+      {
+        "couleur": "#efb9b7",
+        "part": 0.1514,
+        "L": 79.8,
+        "C": 20.9,
+        "h": 23.2
+      },
+      {
+        "couleur": "#e99c92",
+        "part": 0.0815,
+        "L": 71.7,
+        "C": 32.6,
+        "h": 31.9
+      },
+      {
+        "couleur": "#d6928e",
+        "part": 0.08,
+        "L": 67.1,
+        "C": 28.0,
+        "h": 26.4
+      },
+      {
+        "couleur": "#d7a5a2",
+        "part": 0.075,
+        "L": 72.2,
+        "C": 20.0,
+        "h": 25.7
+      },
+      {
+        "couleur": "#d68177",
+        "part": 0.0542,
+        "L": 62.8,
+        "C": 37.5,
+        "h": 31.2
+      }
+    ]
+  },
+  "sanguine-scans": {
+    "titre": "Sanguine : scans du papier",
+    "oeuvres": [
+      "Sanguine/img716.tif",
+      "Sanguine/img717.tif"
+    ],
+    "ensemble": [
+      {
+        "couleur": "#f9f3de",
+        "part": 0.4213,
+        "L": 95.8,
+        "C": 11.0,
+        "h": 97.7
+      },
+      {
+        "couleur": "#f5efde",
+        "part": 0.2998,
+        "L": 94.5,
+        "C": 8.9,
+        "h": 93.6
+      },
+      {
+        "couleur": "#f4ecda",
+        "part": 0.1278,
+        "L": 93.5,
+        "C": 9.7,
+        "h": 89.8
+      },
+      {
+        "couleur": "#e2baa2",
+        "part": 0.0406,
+        "L": 78.4,
+        "C": 20.9,
+        "h": 58.8
+      },
+      {
+        "couleur": "#e9cbb3",
+        "part": 0.0397,
+        "L": 83.5,
+        "C": 17.1,
+        "h": 65.6
+      },
+      {
+        "couleur": "#f2dec8",
+        "part": 0.0352,
+        "L": 89.6,
+        "C": 13.7,
+        "h": 75.6
+      },
+      {
+        "couleur": "#ddaa91",
+        "part": 0.0253,
+        "L": 73.6,
+        "C": 25.4,
+        "h": 52.2
+      },
+      {
+        "couleur": "#cc8e79",
+        "part": 0.0101,
+        "L": 64.6,
+        "C": 29.5,
+        "h": 45.0
+      }
+    ],
+    "pigments": [
+      {
+        "couleur": "#e3bea6",
+        "part": 0.2106,
+        "L": 79.6,
+        "C": 19.6,
+        "h": 60.8
+      },
+      {
+        "couleur": "#e8c9b2",
+        "part": 0.2102,
+        "L": 83.0,
+        "C": 17.5,
+        "h": 64.6
+      },
+      {
+        "couleur": "#e1b59c",
+        "part": 0.1911,
+        "L": 77.0,
+        "C": 22.4,
+        "h": 56.7
+      },
+      {
+        "couleur": "#f2d8bf",
+        "part": 0.1282,
+        "L": 87.9,
+        "C": 16.5,
+        "h": 71.3
+      },
+      {
+        "couleur": "#deab92",
+        "part": 0.1282,
+        "L": 74.0,
+        "C": 25.2,
+        "h": 52.5
+      },
+      {
+        "couleur": "#d79e86",
+        "part": 0.0726,
+        "L": 69.9,
+        "C": 27.6,
+        "h": 48.5
+      },
+      {
+        "couleur": "#cc8c76",
+        "part": 0.0497,
+        "L": 64.1,
+        "C": 30.6,
+        "h": 44.3
+      },
+      {
+        "couleur": "#b67e6b",
+        "part": 0.0094,
+        "L": 57.9,
+        "C": 27.3,
+        "h": 43.5
+      }
+    ]
+  }
+}

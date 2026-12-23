@@ -17,6 +17,7 @@ available.
 
 The default path is `../oeuvres`. Writes in `signature/`:
 - `signature.svg`: the signature, in the colour `currentColor`;
+- `gestes.json`: the strokes one by one, in the order of the hand, for the animation of the website;
 - `icone.svg`: four stripes in colours of the paintings, for the browser tab;
 - `icone-grande.svg`: the signature under the stripes, for the home screen of a telephone;
 - `signature-source.jpg`: the painting, then the painting with the digitised signature.
@@ -24,6 +25,7 @@ The default path is `../oeuvres`. Writes in `signature/`:
 from __future__ import annotations
 
 import io
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -101,8 +103,8 @@ def curve(points: list[tuple[float, float, float]]) -> np.ndarray:
     return np.column_stack([*splev(even, line), width])
 
 
-def outline(strokes: list) -> tuple[str, float, float]:
-    """Path of the strokes, its width and its height, in the unit of the strokes.
+def outline(strokes: list) -> tuple[list[dict], float, float]:
+    """The shape of each stroke with its centre line, then the width and the height of the whole.
 
     Each stroke is one closed shape: its two sides, as cubic Bézier curves, and a round cap at
     each end. The shapes overlap where the strokes cross. The rule `nonzero` fills them as one.
@@ -145,23 +147,32 @@ def outline(strokes: list) -> tuple[str, float, float]:
         knots = np.unique(np.searchsorted(pace, np.linspace(0, pace[-1], int(np.ceil(pace[-1])) + 1)).clip(0, len(line) - 1))
         one, two = line + normal * half, line - normal * half
         start, end = half[0, 0], half[-1, 0]
-        shapes.append(
-            f"M{text(*one[0])}{side(one, knots)}"
-            f"A{end:.1f} {end:.1f} 0 0 0 {text(*two[-1])}{side(two, knots[::-1])}"
-            f"A{start:.1f} {start:.1f} 0 0 0 {text(*one[0])}Z"
-        )
-    return "".join(shapes), right - left, bottom - top
+        # The centre line goes beyond the two round caps: a mask drawn along it uncovers them.
+        first, last = line[0] - tangent[0] * start, line[-1] + tangent[-1] * end
+        shapes.append({
+            "shape": f"M{text(*one[0])}{side(one, knots)}"
+                     f"A{end:.1f} {end:.1f} 0 0 0 {text(*two[-1])}{side(two, knots[::-1])}"
+                     f"A{start:.1f} {start:.1f} 0 0 0 {text(*one[0])}Z",
+            "line": f"M{text(*first)}L{text(*line[0])}{side(line, knots)}L{text(*last)}",
+            "width": round(float(samples[:, 2].max()) * 1.2 + 2),
+            "length": round(float(np.hypot(*np.diff(line, axis=0).T).sum())),
+        })
+    return shapes, right - left, bottom - top
 
 
 def main() -> None:
     repository = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "oeuvres"
     OUTPUT.mkdir(exist_ok=True)
 
-    path, width, height = outline(G + SAHUT)
+    strokes, width, height = outline(G + SAHUT)
+    path = "".join(stroke["shape"] for stroke in strokes)
     (OUTPUT / "signature.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" fill="currentColor">'
         f'<path d="{path}"/></svg>\n', encoding="utf-8")
     print(f"signature: {width:.0f} x {height:.0f}")
+    # The strokes in the order of the hand: the website draws them one after the other.
+    (OUTPUT / "gestes.json").write_text(json.dumps(
+        {"width": round(width), "height": round(height), "strokes": strokes}, indent=1) + "\n", encoding="utf-8")
 
     # The browser tab has 16 to 32 pixels: no letter of the signature is legible there. The small
     # icon has the stripes of the website only.

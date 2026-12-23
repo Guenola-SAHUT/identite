@@ -8,7 +8,7 @@ Status: the website uses a new direction, built on the painted signature and on 
 
 ## Structure
 
-- `signature/`: the signature of the artist, digitised from the painting "Fontaine de Provence", and two icons: stripes in four colours of the paintings for the browser tab, and the signature under the stripes for the home screen of a telephone. The website uses them, with the blue `#365f6b`: the hue of the logo of 2019, darker. `signature-source.jpg` compares the painting and the result.
+- `signature/`: the signature of the artist, digitised from the painting "Fontaine de Provence", and two icons: stripes in four colours of the paintings for the browser tab, and the signature under the stripes for the home screen of a telephone. The website uses them, with the blue `#365f6b`: the hue of the logo of 2019, darker. `gestes.json` holds the strokes one by one: the website draws them in the footer. `signature-source.jpg` compares the painting and the result.
 - `originale/`: the original logo and icon of 2019, converted to SVG without redrawing. [`originale/README.md`](originale/README.md) gives the sources and the brand colour `#88A2AA`.
 - `explorations/`: three identity directions, each in `direction-<number>-<name>/` (logo, icon, palette and type specimen, business card, workshop flyer, exhibition invitation, website home page, board). [`explorations/README.md`](explorations/README.md) explains them in French and gives the recommendation.
 - `explorations/palettes/`: the colours measured in a sample of works, for each technique.

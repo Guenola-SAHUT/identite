@@ -2,13 +2,14 @@
 
 Visual identity of [Guénola SAHUT](https://www.guenola-sahut.fr/), painter: logo, icon, colour palette, business cards, exhibition invitations, workshop flyers, mail signature and social images. Every element is generated as SVG by scripts, then exported for print and screen.
 
-Status: exploration of the identity directions. The artist chooses one before any further work.
+Status: the website uses a new direction, built on the painted signature and on the colours of the paintings. The artist has not confirmed it yet. The three directions of `explorations/` came before it.
 
 ![Comparison of the three directions](explorations/comparaison.png)
 
 ## Structure
 
-- `originale/`: the original logo and icon of 2019, converted to SVG without redrawing. The website uses them. [`originale/README.md`](originale/README.md) gives the sources and the brand colour `#88A2AA`.
+- `signature/`: the signature of the artist, digitised from the painting "Fontaine de Provence", and the icon with four colours of the paintings. The website uses them. `signature-source.jpg` compares the painting and the result.
+- `originale/`: the original logo and icon of 2019, converted to SVG without redrawing. [`originale/README.md`](originale/README.md) gives the sources and the brand colour `#88A2AA`.
 - `explorations/`: three identity directions, each in `direction-<number>-<name>/` (logo, icon, palette and type specimen, business card, workshop flyer, exhibition invitation, website home page, board). [`explorations/README.md`](explorations/README.md) explains them in French and gives the recommendation.
 - `explorations/palettes/`: the colours measured in a sample of works, for each technique.
 - `explorations/oeuvres/`: reduced copies of the works used in the mockups (less than 300 KB each).
@@ -20,6 +21,7 @@ Status: exploration of the identity directions. The artist chooses one before an
 The Python dependencies are managed with [uv](https://docs.astral.sh/uv/) (`pyproject.toml`, `uv.lock`).
 
 - `uv run scripts/build_explorations.py` builds the SVG masters, the PNG previews and the boards. It uses only the files of the repository.
+- `uv run scripts/trace_signature_sahut.py` builds `signature/`. It reads the `sources-odoo` branch of the `oeuvres` repository.
 - `uv run scripts/convert_original_logo.py` converts the original logo and icon to SVG in `originale/`. It reads the asset folder.
 - `uv run scripts/extract_palette.py`, `uv run scripts/trace_signature.py` and `uv run scripts/prepare_artwork.py` read the original scans and photographs. They need the path of the asset folder in the environment variable `GUENOLA_SAHUT_ASSETS` or in `.local/assets-path` (ignored by git).
 

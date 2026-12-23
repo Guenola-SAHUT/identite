@@ -11,6 +11,7 @@ The local asset folder is `/home/alix_anneraud/Documents/Guénola SAHUT` (outsid
 | Path | Role |
 | --- | --- |
 | `originale/` | Original logo and icon of 2019, converted from `.ai` by `scripts/convert_original_logo.py`. Keep them as they are |
+| `signature/` | Painted signature of the artist and icon, used by the website. Built by `scripts/trace_signature_sahut.py` |
 | `explorations/direction-<number>-<name>/` | One identity direction: SVG masters and PNG previews, generated |
 | `explorations/comparaison.png` | The three directions side by side, generated |
 | `explorations/README.md` | The directions, the recommendation and the open questions, in French |

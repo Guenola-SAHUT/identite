@@ -7,7 +7,8 @@ of the `oeuvres` repository (934 x 1280 pixels).
 
 The signature is only 260 pixels wide in this file: an automatic tracing closes the loops and
 gives ragged edges. The constants `G` and `SAHUT` therefore follow the painted line by hand: each point is the
-centre of the stroke and its width, read on the crop enlarged 6 times. The order and the
+centre of the stroke and its width, read on the crop enlarged 6 times. A smooth curve passes
+near the points, and the outline is drawn from this curve. The order and the
 direction of the strokes are those of the painting. `signature-source.jpg` shows the painting,
 then the result over the painting. Use a tracing instead when a scan of a signature is
 available.
@@ -17,6 +18,7 @@ available.
 The default path is `../oeuvres`. Writes in `signature/`:
 - `signature.svg`: the signature, in the colour `currentColor`;
 - `icone.svg`: four stripes in colours of the paintings, for the browser tab;
+- `icone-grande.svg`: the signature under the stripes, for the home screen of a telephone;
 - `signature-source.jpg`: the painting, then the painting with the digitised signature.
 """
 from __future__ import annotations
@@ -27,8 +29,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import potrace
 from PIL import Image, ImageDraw
+from scipy.interpolate import PchipInterpolator, splev, splprep
+from scipy.ndimage import gaussian_filter1d
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "signature"
@@ -36,15 +39,21 @@ SOURCE = "origin/sources-odoo:Archives Odoo/fontaine-de-provence.jpg"
 # Origin of the coordinates of the strokes in the source, and their scale.
 ORIGIN = (655, 1120)
 SCALE = 6
+# Mean distance between the smooth curve and the points of the strokes, and length over which the
+# width is averaged (in half units). The strokes are 6 to 42 units wide.
+TOLERANCE = 3.5
+WIDTH_SMOOTHING = 24
 # The madder of the signature, then the lemons of "Citrons et azulejos", the hull of "Chalutier
 # au port" and the hull of "Bateau orange".
 STRIPES = ("#8a1346", "#f0c02c", "#1b5bb0", "#dc3e1b")
+# The stripes of the large icon: its ground is already the madder.
+BAND = ("#f0c02c", "#1b5bb0", "#dc3e1b", "#66823f")
 
 # (x, y, width) of the centre line.
 G = [
     [(338, 396, 9), (290, 393, 14), (220, 414, 16), (150, 458, 18), (92, 510, 25), (66, 548, 32),
      (88, 566, 30), (135, 548, 33), (200, 502, 34), (260, 446, 30), (302, 404, 20)],
-    [(302, 404, 18), (264, 462, 25), (207, 525, 26), (150, 578, 22), (80, 640, 15), (0, 705, 13),
+    [(300, 406, 14), (264, 462, 25), (207, 525, 26), (150, 578, 22), (80, 640, 15), (0, 705, 13),
      (-100, 780, 13), (-180, 845, 14), (-232, 886, 20), (-257, 882, 24), (-250, 842, 22),
      (-215, 790, 24), (-150, 742, 21), (-80, 702, 12), (0, 657, 10), (80, 614, 10), (140, 594, 9),
      (178, 590, 6)],
@@ -69,51 +78,78 @@ SAHUT = [
 
 
 def curve(points: list[tuple[float, float, float]]) -> np.ndarray:
-    """Centripetal Catmull-Rom curve through the points, the width included."""
+    """Smooth curve near the points, the width included.
+
+    The points are read by eye: a curve through each of them shows every small error as a bump.
+    A smoothing spline passes near them, at `TOLERANCE` on average, as a hand does in one
+    gesture. It keeps the two ends of the stroke.
+    """
     values = np.array(points, dtype=float)
-    values = np.vstack([2 * values[0] - values[1], values, 2 * values[-1] - values[-2]])
-    samples = []
-    for index in range(len(values) - 3):
-        p0, p1, p2, p3 = values[index:index + 4]
-        t = np.cumsum([0, *(np.linalg.norm(b[:2] - a[:2]) ** 0.5 for a, b in ((p0, p1), (p1, p2), (p2, p3)))])
-        for u in np.linspace(t[1], t[2], 60, endpoint=False):
-            a1 = (t[1] - u) / (t[1] - t[0]) * p0 + (u - t[0]) / (t[1] - t[0]) * p1
-            a2 = (t[2] - u) / (t[2] - t[1]) * p1 + (u - t[1]) / (t[2] - t[1]) * p2
-            a3 = (t[3] - u) / (t[3] - t[2]) * p2 + (u - t[2]) / (t[3] - t[2]) * p3
-            b1 = (t[2] - u) / (t[2] - t[0]) * a1 + (u - t[0]) / (t[2] - t[0]) * a2
-            b2 = (t[3] - u) / (t[3] - t[1]) * a2 + (u - t[1]) / (t[3] - t[1]) * a3
-            samples.append((t[2] - u) / (t[2] - t[1]) * b1 + (u - t[1]) / (t[2] - t[1]) * b2)
-    samples.append(values[-2])
-    return np.array(samples)
+    steps = np.linalg.norm(np.diff(values[:, :2], axis=0), axis=1) ** 0.5
+    position = np.concatenate([[0], np.cumsum(steps)]) / steps.sum()
+    weights = np.ones(len(values))
+    weights[[0, -1]] = 20
+    degree = min(3, len(values) - 1)
+    line, _ = splprep(values[:, :2].T, u=position, w=weights, k=degree, s=len(values) * TOLERANCE**2)
+    # Points at equal distances along the line: the width then changes at a regular pace.
+    fine = np.linspace(0, 1, 4000)
+    x, y = splev(fine, line)
+    length = np.concatenate([[0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
+    even = np.interp(np.linspace(0, length[-1], max(int(length[-1] * 2), 50)), length, fine)
+    width = gaussian_filter1d(PchipInterpolator(position, values[:, 2])(even), sigma=WIDTH_SMOOTHING, mode="nearest")
+    return np.column_stack([*splev(even, line), width])
 
 
-def outline(strokes: list, thicken: float = 0) -> tuple[str, float, float]:
-    """Path of the strokes, its width and its height, in the unit of the strokes."""
-    zoom, margin = 4, 60
-    every = np.vstack([curve(stroke) for stroke in strokes])
-    left, top = every[:, 0].min() - margin, every[:, 1].min() - margin
-    right, bottom = every[:, 0].max() + margin, every[:, 1].max() + margin
-    sheet = Image.new("1", (int((right - left) * zoom), int((bottom - top) * zoom)))
-    draw = ImageDraw.Draw(sheet)
-    for x, y, width in every:
-        x, y, radius = (x - left) * zoom, (y - top) * zoom, (width + thicken) * zoom / 2
-        draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=1)
-    mask = np.asarray(sheet)
-    rows, columns = np.flatnonzero(mask.any(axis=1)), np.flatnonzero(mask.any(axis=0))
-    x0, y0, x1, y1 = columns[0], rows[0], columns[-1] + 1, rows[-1] + 1
+def outline(strokes: list) -> tuple[str, float, float]:
+    """Path of the strokes, its width and its height, in the unit of the strokes.
 
-    def text(point) -> str:
-        return " ".join(f"{value:.1f}".rstrip("0").rstrip(".") for value in ((point.x - x0) / zoom, (point.y - y0) / zoom))
+    Each stroke is one closed shape: its two sides, as cubic Bézier curves, and a round cap at
+    each end. The shapes overlap where the strokes cross. The rule `nonzero` fills them as one.
+    """
+    curves = [curve(stroke) for stroke in strokes]
+    every = np.vstack(curves)
+    radius = every[:, 2] / 2
+    left, top = (every[:, 0] - radius).min(), (every[:, 1] - radius).min()
+    right, bottom = (every[:, 0] + radius).max(), (every[:, 1] + radius).max()
 
-    commands = []
-    # potracer traces the False pixels of the array: give it the inverse.
-    for part in potrace.Bitmap(~mask).trace(turdsize=60, alphamax=1.3, opticurve=True, opttolerance=3):
-        commands.append(f"M{text(part.start_point)}")
-        for segment in part.segments:
-            commands.append(f"L{text(segment.c)}L{text(segment.end_point)}" if segment.is_corner
-                            else f"C{text(segment.c1)} {text(segment.c2)} {text(segment.end_point)}")
-        commands.append("Z")
-    return "".join(commands), (x1 - x0) / zoom, (y1 - y0) / zoom
+    def text(x: float, y: float) -> str:
+        return " ".join(f"{value:.1f}".rstrip("0").rstrip(".") for value in (x - left, y - top))
+
+    def side(points: np.ndarray, knots: np.ndarray) -> str:
+        """Cubic Bézier curves through the knots, with the tangents of the line."""
+        commands = []
+        for start, end in zip(knots, knots[1:]):
+            step = 1 if end > start else -1
+            first, last = points[start], points[end]
+            before = points[start + step] - first
+            after = last - points[end - step]
+            span = np.abs(np.diff(points[start:end + step if end + step >= 0 else None:step], axis=0))
+            handle = np.hypot(*span.T).sum() / 3
+            control = [
+                point + sign * vector / max(np.hypot(*vector), 1e-9) * handle
+                for point, vector, sign in ((first, before, 1), (last, after, -1))
+            ]
+            commands.append(f"C{text(*control[0])} {text(*control[1])} {text(*last)}")
+        return "".join(commands)
+
+    shapes = []
+    for samples in curves:
+        line, half = samples[:, :2], samples[:, 2:] / 2
+        tangent = np.gradient(line, axis=0)
+        tangent /= np.hypot(*tangent.T)[:, None]
+        normal = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+        # More knots where the line turns.
+        turn = np.abs(np.gradient(np.unwrap(np.arctan2(tangent[:, 1], tangent[:, 0]))))
+        pace = np.concatenate([[0], np.cumsum(np.maximum(turn[1:] / 0.4, 0.5 / 45))])
+        knots = np.unique(np.searchsorted(pace, np.linspace(0, pace[-1], int(np.ceil(pace[-1])) + 1)).clip(0, len(line) - 1))
+        one, two = line + normal * half, line - normal * half
+        start, end = half[0, 0], half[-1, 0]
+        shapes.append(
+            f"M{text(*one[0])}{side(one, knots)}"
+            f"A{end:.1f} {end:.1f} 0 0 0 {text(*two[-1])}{side(two, knots[::-1])}"
+            f"A{start:.1f} {start:.1f} 0 0 0 {text(*one[0])}Z"
+        )
+    return "".join(shapes), right - left, bottom - top
 
 
 def main() -> None:
@@ -123,13 +159,26 @@ def main() -> None:
     path, width, height = outline(G + SAHUT)
     (OUTPUT / "signature.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" fill="currentColor">'
-        f'<path fill-rule="evenodd" d="{path}"/></svg>\n', encoding="utf-8")
+        f'<path d="{path}"/></svg>\n', encoding="utf-8")
     print(f"signature: {width:.0f} x {height:.0f}")
 
-    # The signature is not legible at 16 pixels: the icon has the stripes of the website.
-    stripes = "".join(f'<path fill="{colour}" d="M{index * 128} 0h128v512h-128z"/>' for index, colour in enumerate(STRIPES))
+    # The browser tab has 16 to 32 pixels: no letter of the signature is legible there. The small
+    # icon has the stripes of the website only.
+    size = 512 // len(STRIPES)
     (OUTPUT / "icone.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{stripes}</svg>\n', encoding="utf-8")
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+        + "".join(f'<path fill="{colour}" d="M{index * size} 0h{size}v512h-{size}z"/>' for index, colour in enumerate(STRIPES))
+        + "</svg>\n", encoding="utf-8")
+
+    # The icon of a home screen is large enough for the whole signature, under the stripes.
+    scale = 424 / width
+    band = 512 / len(BAND)
+    (OUTPUT / "icone-grande.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+        f'<path fill="{STRIPES[0]}" d="M0 0h512v512H0z"/>'
+        + "".join(f'<path fill="{colour}" d="M{index * band:g} 0h{band:g}v132h-{band:g}z"/>' for index, colour in enumerate(BAND))
+        + f'<path fill="#fff" stroke="#fff" stroke-width="8" transform="translate(44 {322 - height * scale / 2:.1f}) scale({scale:.4f})" d="{path}"/>'
+        "</svg>\n", encoding="utf-8")
 
     data = subprocess.run(["git", "-C", str(repository), "show", SOURCE], check=True, capture_output=True).stdout
     painting = Image.open(io.BytesIO(data)).convert("RGB")

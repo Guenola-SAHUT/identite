@@ -46,8 +46,9 @@ WIDTH_SMOOTHING = 24
 # The madder of the signature, then the lemons of "Citrons et azulejos", the hull of "Chalutier
 # au port" and the hull of "Bateau orange".
 STRIPES = ("#8a1346", "#f0c02c", "#1b5bb0", "#dc3e1b")
-# The stripes of the large icon: its ground is already the madder.
-BAND = ("#f0c02c", "#1b5bb0", "#dc3e1b", "#66823f")
+# The large icon: the brand blue of the website as its ground, under four stripes.
+GROUND = "#365f6b"
+BAND = ("#8a1346", "#f0c02c", "#dc3e1b", "#66823f")
 
 # (x, y, width) of the centre line.
 G = [
@@ -175,7 +176,7 @@ def main() -> None:
     band = 512 / len(BAND)
     (OUTPUT / "icone-grande.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
-        f'<path fill="{STRIPES[0]}" d="M0 0h512v512H0z"/>'
+        f'<path fill="{GROUND}" d="M0 0h512v512H0z"/>'
         + "".join(f'<path fill="{colour}" d="M{index * band:g} 0h{band:g}v132h-{band:g}z"/>' for index, colour in enumerate(BAND))
         + f'<path fill="#fff" stroke="#fff" stroke-width="8" transform="translate(44 {322 - height * scale / 2:.1f}) scale({scale:.4f})" d="{path}"/>'
         "</svg>\n", encoding="utf-8")
